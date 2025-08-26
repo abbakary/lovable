@@ -5,6 +5,10 @@ class CustomerStore {
   private drafts: DraftCustomer[] = [];
   private listeners: Array<() => void> = [];
 
+  constructor() {
+    this.initializeMockData();
+  }
+
   // Subscribe to store changes
   subscribe(listener: () => void) {
     this.listeners.push(listener);
