@@ -471,26 +471,26 @@ const InventoryManagement: React.FC<InventoryManagementProps> = ({ className }) 
 
       {/* Inventory Statistics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+        <Card className="bg-white border border-gray-200">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-blue-100 text-sm font-medium">Total Items</p>
-                <p className="text-3xl font-bold">{inventoryStats.totalItems}</p>
+                <p className="text-muted-foreground text-sm font-medium">Total Items</p>
+                <p className="text-3xl font-bold text-foreground">{inventoryStats.totalItems}</p>
               </div>
-              <Package className="w-12 h-12 text-blue-200" />
+              <Package className="w-12 h-12 text-blue-500" />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white">
+        <Card className="bg-white border border-gray-200">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-green-100 text-sm font-medium">Inventory Value</p>
-                <p className="text-2xl font-bold">{formatCurrency(inventoryStats.totalValue)}</p>
+                <p className="text-muted-foreground text-sm font-medium">Inventory Value</p>
+                <p className="text-2xl font-bold text-foreground">{formatCurrency(inventoryStats.totalValue)}</p>
               </div>
-              <DollarSign className="w-12 h-12 text-green-200" />
+              <DollarSign className="w-12 h-12 text-green-500" />
             </div>
           </CardContent>
         </Card>
@@ -507,14 +507,14 @@ const InventoryManagement: React.FC<InventoryManagementProps> = ({ className }) 
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-red-500 to-red-600 text-white">
+        <Card className="bg-white border border-gray-200">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-red-100 text-sm font-medium">Out of Stock</p>
-                <p className="text-3xl font-bold">{inventoryStats.outOfStockItems}</p>
+                <p className="text-muted-foreground text-sm font-medium">Out of Stock</p>
+                <p className="text-3xl font-bold text-foreground">{inventoryStats.outOfStockItems}</p>
               </div>
-              <XCircle className="w-12 h-12 text-red-200" />
+              <XCircle className="w-12 h-12 text-red-500" />
             </div>
           </CardContent>
         </Card>
