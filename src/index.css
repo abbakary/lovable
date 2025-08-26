@@ -219,7 +219,7 @@ body {
 
 /* Card Enhancements */
 .stats-card {
-  @apply bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-sm border border-white/30 shadow-card hover:shadow-premium transition-all duration-300 rounded-xl p-6;
+  @apply bg-white border border-gray-200 shadow-card hover:shadow-premium transition-all duration-300 rounded-xl p-6;
 }
 
 .metric-card {
