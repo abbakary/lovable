@@ -7,9 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Search, Filter, Eye, Edit, Clock, Car, Wrench } from "lucide-react";
-import { useApp } from "@/contexts/AppContext";
-import { Order, OrderStatus, ServiceType } from "@/types";
+import { Plus, Search, Filter, Eye, Edit, Clock, Car, Wrench, User, Phone, Clipboard } from "lucide-react";
+import { useOrderStore } from "@/hooks/useOrderStore";
+import { useCustomerStore } from "@/hooks/useCustomerStore";
+import { Order, OrderStatus, ServiceCategory } from "@/types";
 
 export default function OrdersPage() {
   const { orders, addOrder, updateOrder, customers } = useApp();
