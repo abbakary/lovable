@@ -205,7 +205,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
   };
 
   return (
-    <div className={`space-y-6 p-6 bg-gradient-to-br from-slate-50 to-blue-50 min-h-screen ${className}`}>
+    <div className={`space-y-6 p-6 bg-white min-h-screen ${className}`}>
       {/* Header Section */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
