@@ -23,7 +23,7 @@ import {
   Eye, 
   Edit, 
   Download,
-  Print,
+  Printer,
   Share,
   Building2,
   Target,
@@ -612,7 +612,7 @@ const CustomerTrackingSystem: React.FC<CustomerTrackingSystemProps> = ({
                           Edit Customer
                         </Button>
                         <Button className="w-full justify-start" variant="outline" size="sm">
-                          <Print className="w-4 h-4 mr-2" />
+                          <Printer className="w-4 h-4 mr-2" />
                           Print Summary
                         </Button>
                         <Button className="w-full justify-start" variant="outline" size="sm">
