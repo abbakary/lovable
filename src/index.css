@@ -88,13 +88,30 @@
   border-color: hsl(var(--border));
 }
 
+html {
+  background-color: #ffffff !important;
+}
+
 body {
-  background-color: hsl(var(--background));
+  background-color: #ffffff !important;
   color: hsl(var(--foreground));
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-feature-settings: 'cv11', 'ss01';
   font-variation-settings: 'opsz' 32;
   overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  background-color: #ffffff !important;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Force white background on all major containers */
+.min-h-screen {
+  background-color: #ffffff !important;
 }
 
 /* Professional Components */
