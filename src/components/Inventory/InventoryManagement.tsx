@@ -495,14 +495,14 @@ const InventoryManagement: React.FC<InventoryManagementProps> = ({ className }) 
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-yellow-500 to-yellow-600 text-white">
+        <Card className="bg-white border border-gray-200">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-yellow-100 text-sm font-medium">Low Stock Items</p>
-                <p className="text-3xl font-bold">{inventoryStats.lowStockItems}</p>
+                <p className="text-muted-foreground text-sm font-medium">Low Stock Items</p>
+                <p className="text-3xl font-bold text-foreground">{inventoryStats.lowStockItems}</p>
               </div>
-              <AlertTriangle className="w-12 h-12 text-yellow-200" />
+              <AlertTriangle className="w-12 h-12 text-orange-500" />
             </div>
           </CardContent>
         </Card>
