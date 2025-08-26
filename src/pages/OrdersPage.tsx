@@ -13,30 +13,21 @@ import { useCustomerStore } from "@/hooks/useCustomerStore";
 import { Order, OrderStatus, ServiceCategory } from "@/types";
 
 export default function OrdersPage() {
-  const { orders, addOrder, updateOrder, customers } = useApp();
+  const { orders, getStats } = useOrderStore();
+  const { customers } = useCustomerStore();
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<OrderStatus | "all">("all");
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
-  const [newOrder, setNewOrder] = useState({
-    customerId: "",
-    serviceType: "car_service" as ServiceType,
-    vehicleInfo: {
-      make: "",
-      model: "",
-      year: new Date().getFullYear(),
-      plateNumber: "",
-      mileage: 0
-    },
-    description: "",
-    estimatedCost: 0,
-    priority: "medium" as const
-  });
+  const stats = getStats();
 
   const filteredOrders = orders.filter(order => {
-    const matchesSearch = order.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         order.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const customer = customers.find(c => c.id === order.customerId);
+    const matchesSearch = order.orderNumber.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         order.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         order.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         customer?.firstName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         customer?.lastName.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesStatus = statusFilter === "all" || order.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
