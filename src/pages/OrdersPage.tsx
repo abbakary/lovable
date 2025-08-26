@@ -32,42 +32,33 @@ export default function OrdersPage() {
     return matchesSearch && matchesStatus;
   });
 
-  const handleCreateOrder = () => {
-    addOrder({
-      ...newOrder,
-      status: "pending",
-      estimatedDuration: 60, // 1 hour default
-      assignedTechnician: null,
-      notes: []
-    });
-    setIsCreateOpen(false);
-    setNewOrder({
-      customerId: "",
-      serviceType: "car_service",
-      vehicleInfo: { make: "", model: "", year: new Date().getFullYear(), plateNumber: "", mileage: 0 },
-      description: "",
-      estimatedCost: 0,
-      priority: "medium"
-    });
-  };
-
   const getStatusColor = (status: OrderStatus) => {
     switch (status) {
-      case "pending": return "status-pending";
-      case "in_progress": return "status-in-progress";
-      case "completed": return "status-completed";
-      case "cancelled": return "status-cancelled";
-      default: return "status-pending";
+      case "created": return "bg-blue-100 text-blue-800";
+      case "assigned": return "bg-yellow-100 text-yellow-800";
+      case "in_progress": return "bg-orange-100 text-orange-800";
+      case "quality_check": return "bg-purple-100 text-purple-800";
+      case "completed": return "bg-green-100 text-green-800";
+      case "delivered": return "bg-green-200 text-green-900";
+      case "cancelled": return "bg-red-100 text-red-800";
+      default: return "bg-gray-100 text-gray-800";
     }
   };
 
-  const getServiceIcon = (serviceType: ServiceType) => {
+  const getServiceIcon = (serviceType: ServiceCategory) => {
     switch (serviceType) {
       case "car_service": return <Car className="w-4 h-4" />;
-      case "tire_sales": return <Wrench className="w-4 h-4" />;
+      case "tire_service": return <Wrench className="w-4 h-4" />;
+      case "oil_change": return <Wrench className="w-4 h-4" />;
+      case "brake_service": return <Wrench className="w-4 h-4" />;
+      case "battery_service": return <Wrench className="w-4 h-4" />;
       case "consultation": return <Eye className="w-4 h-4" />;
       default: return <Car className="w-4 h-4" />;
     }
+  };
+
+  const formatCurrency = (amount: number) => {
+    return `TSh ${amount.toLocaleString()}`;
   };
 
   return (
