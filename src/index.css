@@ -99,7 +99,7 @@ body {
 
 /* Professional Components */
 .dashboard-card {
-  @apply bg-white/80 backdrop-blur-sm border border-white/20 shadow-card hover:shadow-premium transition-all duration-300;
+  @apply bg-white border border-gray-200 shadow-card hover:shadow-premium transition-all duration-300;
 }
 
 .gradient-text {
@@ -196,7 +196,7 @@ body {
 
 /* Form Enhancements */
 .form-section {
-  @apply space-y-6 p-6 bg-white/50 backdrop-blur-sm rounded-lg border border-white/20;
+  @apply space-y-6 p-6 bg-white rounded-lg border border-gray-200;
 }
 
 .form-grid {
@@ -204,7 +204,7 @@ body {
 }
 
 .form-input-enhanced {
-  @apply bg-white/80 backdrop-blur-sm border-white/30 focus:border-primary focus:bg-white/90 transition-all duration-200;
+  @apply bg-white border-gray-200 focus:border-primary focus:bg-white transition-all duration-200;
 }
 
 /* Button Variations */
@@ -223,12 +223,12 @@ body {
 }
 
 .metric-card {
-  @apply bg-white/90 backdrop-blur-sm border border-gray-200/50 rounded-lg p-4 hover:shadow-lg transition-all duration-200;
+  @apply bg-white border border-gray-200 rounded-lg p-4 hover:shadow-lg transition-all duration-200;
 }
 
 /* Professional Tables */
 .table-container {
-  @apply bg-white/90 backdrop-blur-sm rounded-lg border border-gray-200/50 overflow-hidden;
+  @apply bg-white rounded-lg border border-gray-200 overflow-hidden;
 }
 
 .table-header {
@@ -432,7 +432,7 @@ nav button {
 
 /* Data Visualization */
 .chart-container {
-  @apply bg-white/90 backdrop-blur-sm rounded-lg p-6 border border-gray-200/50;
+  @apply bg-white rounded-lg p-6 border border-gray-200;
 }
 
 .metric-positive {
