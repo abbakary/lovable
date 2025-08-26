@@ -45,11 +45,11 @@
 
   /* Sidebar Colors */
   --sidebar-background: 0 0 0;
-  --sidebar-foreground: 255 255 255;
+  --sidebar-foreground: 220 220 220;
   --sidebar-primary: 34 197 94;
-  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-primary-foreground: 0 0 0;
   --sidebar-accent: 34 197 94;
-  --sidebar-accent-foreground: 255 255 255;
+  --sidebar-accent-foreground: 0 0 0;
   --sidebar-border: 34 197 94;
   --sidebar-ring: 34 197 94;
 }
