@@ -64,151 +64,66 @@ export default function OrdersPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Orders & Jobs</h1>
-          <p className="text-muted-foreground">Manage service orders and job assignments</p>
+          <h1 className="text-3xl font-bold text-foreground">Orders Management</h1>
+          <p className="text-muted-foreground">Track and manage service orders with comprehensive details</p>
         </div>
-        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-          <DialogTrigger asChild>
-            <Button className="bg-gradient-primary hover:bg-gradient-primary/90">
-              <Plus className="w-4 h-4 mr-2" />
-              New Order
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-2xl">
-            <DialogHeader>
-              <DialogTitle>Create New Order</DialogTitle>
-              <DialogDescription>
-                Create a new service order for a customer
-              </DialogDescription>
-            </DialogHeader>
-            <div className="grid gap-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="customer">Customer</Label>
-                  <Select value={newOrder.customerId} onValueChange={(value) => setNewOrder({...newOrder, customerId: value})}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select customer" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {customers.map((customer) => (
-                        <SelectItem key={customer.id} value={customer.id}>
-                          {customer.name} - {customer.phone}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label htmlFor="serviceType">Service Type</Label>
-                  <Select value={newOrder.serviceType} onValueChange={(value: ServiceType) => setNewOrder({...newOrder, serviceType: value})}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="car_service">Car Service</SelectItem>
-                      <SelectItem value="tire_sales">Tire Sales</SelectItem>
-                      <SelectItem value="consultation">Consultation</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              
-              {newOrder.serviceType === "car_service" && (
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="make">Vehicle Make</Label>
-                    <Input
-                      value={newOrder.vehicleInfo.make}
-                      onChange={(e) => setNewOrder({
-                        ...newOrder,
-                        vehicleInfo: {...newOrder.vehicleInfo, make: e.target.value}
-                      })}
-                      placeholder="Toyota, Honda, etc."
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="model">Vehicle Model</Label>
-                    <Input
-                      value={newOrder.vehicleInfo.model}
-                      onChange={(e) => setNewOrder({
-                        ...newOrder,
-                        vehicleInfo: {...newOrder.vehicleInfo, model: e.target.value}
-                      })}
-                      placeholder="Camry, Civic, etc."
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="plateNumber">Plate Number</Label>
-                    <Input
-                      value={newOrder.vehicleInfo.plateNumber}
-                      onChange={(e) => setNewOrder({
-                        ...newOrder,
-                        vehicleInfo: {...newOrder.vehicleInfo, plateNumber: e.target.value}
-                      })}
-                      placeholder="T123ABC"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="mileage">Mileage</Label>
-                    <Input
-                      type="number"
-                      value={newOrder.vehicleInfo.mileage}
-                      onChange={(e) => setNewOrder({
-                        ...newOrder,
-                        vehicleInfo: {...newOrder.vehicleInfo, mileage: parseInt(e.target.value) || 0}
-                      })}
-                      placeholder="50000"
-                    />
-                  </div>
-                </div>
-              )}
+        <Button className="bg-gradient-primary hover:bg-gradient-primary/90">
+          <Plus className="w-4 h-4 mr-2" />
+          New Order
+        </Button>
+      </div>
 
+      {/* Statistics Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Card className="bg-white border border-gray-200">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
               <div>
-                <Label htmlFor="description">Description</Label>
-                <Textarea
-                  value={newOrder.description}
-                  onChange={(e) => setNewOrder({...newOrder, description: e.target.value})}
-                  placeholder="Describe the service required..."
-                />
+                <p className="text-muted-foreground text-sm font-medium">Total Orders</p>
+                <p className="text-2xl font-bold text-foreground">{stats.total}</p>
               </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="estimatedCost">Estimated Cost (TSh)</Label>
-                  <Input
-                    type="number"
-                    value={newOrder.estimatedCost}
-                    onChange={(e) => setNewOrder({...newOrder, estimatedCost: parseInt(e.target.value) || 0})}
-                    placeholder="50000"
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="priority">Priority</Label>
-                  <Select value={newOrder.priority} onValueChange={(value: "low" | "medium" | "high") => setNewOrder({...newOrder, priority: value})}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="low">Low</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="high">High</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
+              <Clipboard className="w-8 h-8 text-blue-500" />
             </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setIsCreateOpen(false)}>
-                Cancel
-              </Button>
-              <Button onClick={handleCreateOrder} className="bg-gradient-primary hover:bg-gradient-primary/90">
-                Create Order
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white border border-gray-200">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-muted-foreground text-sm font-medium">Completed</p>
+                <p className="text-2xl font-bold text-foreground">{stats.completed}</p>
+              </div>
+              <Car className="w-8 h-8 text-green-500" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white border border-gray-200">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-muted-foreground text-sm font-medium">In Progress</p>
+                <p className="text-2xl font-bold text-foreground">{stats.inProgress}</p>
+              </div>
+              <Clock className="w-8 h-8 text-orange-500" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white border border-gray-200">
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-muted-foreground text-sm font-medium">Total Revenue</p>
+                <p className="text-xl font-bold text-foreground">{formatCurrency(stats.totalRevenue)}</p>
+              </div>
+              <Wrench className="w-8 h-8 text-purple-500" />
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Filters */}
