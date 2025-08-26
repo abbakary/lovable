@@ -2,9 +2,17 @@
 
 export type UserRole = 'admin' | 'office_manager';
 
-export type CustomerType = 'government' | 'ngo' | 'private' | 'personal' | 'bodaboda';
+export type CustomerType = 'government' | 'ngo' | 'private' | 'personal';
 
 export type PersonalCustomerType = 'owner' | 'driver';
+
+export type GovernmentCustomerType = 'ministry' | 'agency' | 'council' | 'parastatal';
+
+export type NGOCustomerType = 'international' | 'local' | 'religious' | 'community';
+
+export type PrivateCustomerType = 'company' | 'partnership' | 'sole_proprietorship';
+
+export type VisitType = 'ask' | 'service' | 'sales';
 
 export type ServiceCategory = 'car_service' | 'tire_purchase' | 'inquiry';
 
@@ -12,19 +20,77 @@ export type ServiceStatus = 'pending' | 'in_progress' | 'completed' | 'cancelled
 
 export type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled';
 
+export type VisitStatus = 'arrived' | 'in_progress' | 'completed' | 'cancelled';
+
+export interface CustomerSubTypes {
+  government: GovernmentCustomerType;
+  ngo: NGOCustomerType;
+  private: PrivateCustomerType;
+  personal: PersonalCustomerType;
+}
+
+export interface Visit {
+  id: string;
+  customerId: string;
+  customerName: string;
+  type: VisitType;
+  status: VisitStatus;
+  arrivalTime: Date;
+  departureTime?: Date;
+  estimatedDuration?: number; // in minutes
+  actualDuration?: number;
+  desiredService?: string; // for service visits
+  salesDetails?: {
+    productType: string;
+    quantity?: number;
+    estimatedValue?: number;
+  };
+  notes?: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface Customer {
   id: string;
-  name: string;
+  // Basic Information
+  firstName: string;
+  lastName: string;
+  companyName?: string;
+  type: CustomerType;
+  subType?: GovernmentCustomerType | NGOCustomerType | PrivateCustomerType | PersonalCustomerType;
+  
+  // Contact & Address
   phone: string;
   email?: string;
-  type: CustomerType;
-  personalType?: PersonalCustomerType; // Only for personal customers
-  address?: string;
-  company?: string; // For government, NGO, private
+  alternativePhone?: string;
+  address?: {
+    street?: string;
+    city?: string;
+    district?: string;
+    country?: string;
+  };
+  
+  // Business Information (for non-personal customers)
+  businessRegistrationNumber?: string;
+  taxId?: string;
+  contactPerson?: string;
+  
+  // System fields
   registrationDate: Date;
   totalOrders: number;
   totalSpent: number;
   notes?: string;
+  
+  // Registration status
+  isComplete: boolean;
+  isDraft: boolean;
+}
+
+export interface DraftCustomer {
+  id: string;
+  step: number;
+  data: Partial<Customer>;
+  lastModified: Date;
 }
 
 export interface Vehicle {
