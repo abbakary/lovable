@@ -252,54 +252,54 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
 
       {/* Today's Overview Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card className="bg-gradient-to-br from-blue-500 to-blue-600 text-white shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-white border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-blue-100 text-sm font-medium">Today's Revenue</p>
-                <p className="text-3xl font-bold">{formatCurrency(stats.today.revenue)}</p>
-                <p className="text-blue-100 text-xs mt-2">↗ +15% from yesterday</p>
+                <p className="text-muted-foreground text-sm font-medium">Today's Revenue</p>
+                <p className="text-3xl font-bold text-foreground">{formatCurrency(stats.today.revenue)}</p>
+                <p className="text-muted-foreground text-xs mt-2">↗ +15% from yesterday</p>
               </div>
-              <DollarSign className="w-12 h-12 text-blue-200" />
+              <DollarSign className="w-12 h-12 text-blue-500" />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-green-500 to-green-600 text-white shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-white border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-green-100 text-sm font-medium">Active Orders</p>
-                <p className="text-3xl font-bold">{stats.today.orders}</p>
-                <p className="text-green-100 text-xs mt-2">{stats.today.pendingOrders} pending</p>
+                <p className="text-muted-foreground text-sm font-medium">Active Orders</p>
+                <p className="text-3xl font-bold text-foreground">{stats.today.orders}</p>
+                <p className="text-muted-foreground text-xs mt-2">{stats.today.pendingOrders} pending</p>
               </div>
-              <ShoppingCart className="w-12 h-12 text-green-200" />
+              <ShoppingCart className="w-12 h-12 text-green-500" />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-white border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-orange-100 text-sm font-medium">Job Cards</p>
-                <p className="text-3xl font-bold">{stats.today.activeJobCards}</p>
-                <p className="text-orange-100 text-xs mt-2">{stats.operations.pendingJobCards} pending</p>
+                <p className="text-muted-foreground text-sm font-medium">Job Cards</p>
+                <p className="text-3xl font-bold text-foreground">{stats.today.activeJobCards}</p>
+                <p className="text-muted-foreground text-xs mt-2">{stats.operations.pendingJobCards} pending</p>
               </div>
-              <Clipboard className="w-12 h-12 text-orange-200" />
+              <Clipboard className="w-12 h-12 text-orange-500" />
             </div>
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-purple-500 to-purple-600 text-white shadow-lg hover:shadow-xl transition-all duration-300">
+        <Card className="bg-white border border-gray-200 shadow-lg hover:shadow-xl transition-all duration-300">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-purple-100 text-sm font-medium">Customer Visits</p>
-                <p className="text-3xl font-bold">{stats.today.visits}</p>
-                <p className="text-purple-100 text-xs mt-2">{stats.today.newCustomers} new customers</p>
+                <p className="text-muted-foreground text-sm font-medium">Customer Visits</p>
+                <p className="text-3xl font-bold text-foreground">{stats.today.visits}</p>
+                <p className="text-muted-foreground text-xs mt-2">{stats.today.newCustomers} new customers</p>
               </div>
-              <Users className="w-12 h-12 text-purple-200" />
+              <Users className="w-12 h-12 text-purple-500" />
             </div>
           </CardContent>
         </Card>
