@@ -15,12 +15,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-gradient-dashboard">
+      <div className="min-h-screen flex w-full bg-white">
         <AppSidebar />
         
         <div className="flex-1 flex flex-col">
           {/* Top Header */}
-          <header className="bg-card/80 backdrop-blur-sm border-b border-border/50 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
+          <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
             <div className="flex items-center gap-4">
               <SidebarTrigger className="hover:bg-accent/50" />
               
@@ -68,7 +68,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
           </header>
 
           {/* Main Content */}
-          <main className="flex-1 p-6 overflow-auto">
+          <main className="flex-1 p-6 overflow-auto bg-white">
             <div className="max-w-7xl mx-auto">
               {children}
             </div>

@@ -103,7 +103,7 @@ export const AppSidebar = () => {
               <button
                 key={item.path}
                 onClick={() => handleNavigation(item.path)}
-                className={`w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
+                className={`sidebar-button w-full flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                   isActive
                     ? "bg-sidebar-accent text-sidebar-accent-foreground"
                     : "text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
@@ -123,7 +123,7 @@ export const AppSidebar = () => {
           {canAccess('settings') && (
             <button
               onClick={() => handleNavigation('/settings')}
-              className="w-full flex items-center px-3 py-2 text-sm font-medium rounded-md text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors"
+              className="sidebar-button w-full flex items-center px-3 py-2 text-sm font-medium rounded-md text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground transition-colors"
             >
               <Settings className="w-5 h-5 mr-3 flex-shrink-0" />
               <span className="truncate">Settings</span>
@@ -135,7 +135,7 @@ export const AppSidebar = () => {
           <Button
             variant="ghost"
             onClick={handleLogout}
-            className="w-full justify-start px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
+            className="sidebar-button w-full justify-start px-3 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground"
           >
             <LogOut className="w-5 h-5 mr-3 flex-shrink-0" />
             <span className="truncate">Sign Out</span>
