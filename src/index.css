@@ -396,6 +396,24 @@ body {
   @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
 }
 
+/* Sidebar Button Improvements */
+.sidebar-button {
+  @apply cursor-pointer select-none;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar-button:hover {
+  @apply transform-none;
+}
+
+/* Ensure sidebar buttons are always clickable */
+nav button {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
 .priority-urgent {
   @apply bg-red-100 text-red-800 border border-red-200;
 }
