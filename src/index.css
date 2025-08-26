@@ -44,14 +44,14 @@
   --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
 
   /* Sidebar Colors */
-  --sidebar-background: 255 255 255;
-  --sidebar-foreground: 51 65 85;
-  --sidebar-primary: 59 130 246;
-  --sidebar-primary-foreground: 248 250 252;
-  --sidebar-accent: 241 245 249;
-  --sidebar-accent-foreground: 51 65 85;
-  --sidebar-border: 226 232 240;
-  --sidebar-ring: 59 130 246;
+  --sidebar-background: 0 0 0;
+  --sidebar-foreground: 255 255 255;
+  --sidebar-primary: 34 197 94;
+  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-accent: 34 197 94;
+  --sidebar-accent-foreground: 255 255 255;
+  --sidebar-border: 34 197 94;
+  --sidebar-ring: 34 197 94;
 }
 
 /* Dark Mode Support */
