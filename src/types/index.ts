@@ -14,7 +14,7 @@ export type PrivateCustomerType = 'company' | 'partnership' | 'sole_proprietorsh
 
 export type VisitType = 'ask' | 'service' | 'sales';
 
-export type ServiceCategory = 'car_service' | 'tire_purchase' | 'inquiry';
+export type ServiceCategory = 'car_service' | 'tire_service' | 'oil_change' | 'brake_service' | 'battery_service' | 'consultation' | 'parts_sales' | 'tire_sales';
 
 export type ServiceStatus = 'pending' | 'in_progress' | 'completed' | 'cancelled';
 
@@ -29,6 +29,54 @@ export interface CustomerSubTypes {
   personal: PersonalCustomerType;
 }
 
+export interface VehicleInfo {
+  make: string;
+  model: string;
+  year: number;
+  plateNumber: string;
+  color?: string;
+  engineType?: string;
+  mileage?: number;
+  vinNumber?: string;
+}
+
+export interface ServiceItem {
+  id: string;
+  name: string;
+  category: 'tire' | 'oil' | 'filter' | 'brake_pad' | 'battery' | 'parts' | 'labor';
+  brand?: string;
+  model?: string;
+  size?: string; // For tires, parts, etc.
+  specification?: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+  notes?: string;
+}
+
+export interface TireSpecification {
+  size: string; // e.g., "195/65R15"
+  brand: string;
+  model: string;
+  type: 'summer' | 'winter' | 'all_season' | 'performance';
+  loadIndex: string;
+  speedRating: string;
+  quantity: number;
+  unitPrice: number;
+  isNew: boolean;
+}
+
+export interface ServiceDetails {
+  category: ServiceCategory;
+  description: string;
+  vehicleInfo?: VehicleInfo;
+  items?: ServiceItem[];
+  tireSpecifications?: TireSpecification[];
+  estimatedDuration?: number; // in minutes
+  estimatedCost?: number;
+  specialInstructions?: string;
+}
+
 export interface Visit {
   id: string;
   customerId: string;
@@ -39,12 +87,18 @@ export interface Visit {
   departureTime?: Date;
   estimatedDuration?: number; // in minutes
   actualDuration?: number;
-  desiredService?: string; // for service visits
+  
+  // Service-specific details
+  serviceDetails?: ServiceDetails;
+  
+  // Sales-specific details
   salesDetails?: {
     productType: string;
+    items?: ServiceItem[];
     quantity?: number;
     estimatedValue?: number;
   };
+  
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -102,6 +156,8 @@ export interface Vehicle {
   plateNumber: string;
   color?: string;
   engineType?: string;
+  mileage?: number;
+  vinNumber?: string;
   notes?: string;
 }
 
@@ -112,13 +168,15 @@ export interface Service {
   description: string;
   basePrice: number;
   duration: number; // in minutes
+  requiresVehicleInfo: boolean;
+  requiresItems: boolean;
   isActive: boolean;
 }
 
 export interface InventoryItem {
   id: string;
   name: string;
-  category: 'tire' | 'oil' | 'filter' | 'brake_pad' | 'battery' | 'other';
+  category: 'tire' | 'oil' | 'filter' | 'brake_pad' | 'battery' | 'parts' | 'other';
   brand: string;
   model?: string;
   size?: string; // For tires
@@ -134,9 +192,10 @@ export interface JobCard {
   orderId: string;
   customerId: string;
   vehicleId?: string;
+  vehicleInfo?: VehicleInfo;
   assignedTo?: string; // User who will perform the service
   services: string[]; // Service IDs
-  items: { itemId: string; quantity: number; unitPrice: number }[];
+  items: ServiceItem[];
   status: ServiceStatus;
   priority: 'low' | 'medium' | 'high' | 'urgent';
   estimatedDuration: number; // in minutes
@@ -155,6 +214,8 @@ export interface Order {
   type: ServiceCategory;
   status: ServiceStatus;
   totalAmount: number;
+  vehicleInfo?: VehicleInfo;
+  serviceDetails?: ServiceDetails;
   timeIn: Date;
   timeOut?: Date;
   estimatedCompletion?: Date;
