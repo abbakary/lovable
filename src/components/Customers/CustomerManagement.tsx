@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { 
   Plus, 
   Search, 
@@ -21,10 +22,13 @@ import {
   Clock,
   Trash2,
   MapPin,
-  Building2
+  Building2,
+  Shield,
+  AlertCircle
 } from "lucide-react";
 import { useCustomerStore } from "@/hooks/useCustomerStore";
 import { useVisitTracking } from "@/hooks/useVisitTracking";
+import { usePermissions } from "@/contexts/AuthContext";
 import { Customer, CustomerType } from "@/types";
 import { MultiStepCustomerForm } from "./MultiStepCustomerForm";
 import { toast } from "sonner";
@@ -65,6 +69,7 @@ const getSubTypeBadge = (subType: string) => {
 export const CustomerManagement = () => {
   const { customers, drafts, getStats, searchCustomers, deleteDraft } = useCustomerStore();
   const { getCustomerVisits } = useVisitTracking();
+  const { can, isAdmin, isOfficeManager } = usePermissions();
   
   const [isAddingCustomer, setIsAddingCustomer] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -77,6 +82,11 @@ export const CustomerManagement = () => {
     return filterType === 'all' || customer.type === filterType;
   });
 
+  // Check permissions
+  const canCreateCustomers = can('create', 'customers');
+  const canUpdateCustomers = can('update', 'customers');
+  const canDeleteCustomers = can('delete', 'customers');
+
   const handleCustomerSuccess = (customer: Customer) => {
     toast.success(`Customer ${customer.firstName} ${customer.lastName} registered successfully!`);
     setIsAddingCustomer(false);
@@ -84,11 +94,19 @@ export const CustomerManagement = () => {
   };
 
   const handleContinueDraft = (draftId: string) => {
+    if (!canUpdateCustomers) {
+      toast.error('You do not have permission to edit customer drafts');
+      return;
+    }
     setEditingDraftId(draftId);
     setIsAddingCustomer(true);
   };
 
   const handleDeleteDraft = (draftId: string) => {
+    if (!canDeleteCustomers) {
+      toast.error('You do not have permission to delete customer drafts');
+      return;
+    }
     deleteDraft(draftId);
     toast.success('Draft deleted successfully');
   };
@@ -105,6 +123,12 @@ export const CustomerManagement = () => {
           <DialogTitle className="flex items-center gap-2">
             {getCustomerTypeIcon(customer.type)}
             {customer.firstName} {customer.lastName}
+            {isAdmin && (
+              <Badge variant="outline" className="text-xs">
+                <Shield className="w-3 h-3 mr-1" />
+                Admin View
+              </Badge>
+            )}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
@@ -194,7 +218,15 @@ export const CustomerManagement = () => {
             </h4>
             <div className="text-sm text-muted-foreground">
               {getCustomerVisits(customer.id).length > 0 ? (
-                <p>{getCustomerVisits(customer.id).length} visits recorded</p>
+                <div className="space-y-2">
+                  <p>{getCustomerVisits(customer.id).length} visits recorded</p>
+                  {isAdmin && (
+                    <div className="text-xs bg-muted/50 p-2 rounded">
+                      <p><strong>Admin Info:</strong> Customer ID: {customer.id}</p>
+                      <p>Registration Date: {customer.registrationDate.toLocaleDateString()}</p>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <p>No visits recorded yet</p>
               )}
@@ -221,6 +253,14 @@ export const CustomerManagement = () => {
           <p className="text-muted-foreground">
             Manage customer registrations with comprehensive multi-step forms
           </p>
+          {!canCreateCustomers && (
+            <Alert className="mt-2">
+              <AlertCircle className="w-4 h-4" />
+              <AlertDescription>
+                You have read-only access to customer information. Contact an administrator to create or modify customers.
+              </AlertDescription>
+            </Alert>
+          )}
         </div>
         
         <div className="flex items-center gap-3">
@@ -248,13 +288,15 @@ export const CustomerManagement = () => {
             </SelectContent>
           </Select>
 
-          <Button 
-            onClick={() => setIsAddingCustomer(true)} 
-            className="bg-gradient-primary border-0"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Add Customer
-          </Button>
+          {canCreateCustomers && (
+            <Button 
+              onClick={() => setIsAddingCustomer(true)} 
+              className="bg-gradient-primary border-0"
+            >
+              <Plus className="w-4 h-4 mr-2" />
+              Add Customer
+            </Button>
+          )}
         </div>
       </div>
 
@@ -302,6 +344,9 @@ export const CustomerManagement = () => {
               <div>
                 <p className="text-sm text-muted-foreground">Recent (24h)</p>
                 <p className="text-2xl font-bold">{stats.recentRegistrations}</p>
+                {isAdmin && (
+                  <p className="text-xs text-muted-foreground">Admin privileges active</p>
+                )}
               </div>
               <Clock className="w-8 h-8 text-green-500" />
             </div>
@@ -316,6 +361,11 @@ export const CustomerManagement = () => {
             <CardTitle className="flex items-center">
               <FileText className="w-5 h-5 mr-2" />
               Draft Registrations ({drafts.length})
+              {!canUpdateCustomers && (
+                <Badge variant="outline" className="ml-2 text-xs">
+                  Read Only
+                </Badge>
+              )}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -337,20 +387,33 @@ export const CustomerManagement = () => {
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={() => handleContinueDraft(draft.id)}
-                    >
-                      Continue
-                    </Button>
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => handleDeleteDraft(draft.id)}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    {canUpdateCustomers ? (
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => handleContinueDraft(draft.id)}
+                      >
+                        Continue
+                      </Button>
+                    ) : (
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        disabled
+                        title="No edit permission"
+                      >
+                        View Only
+                      </Button>
+                    )}
+                    {canDeleteCustomers && (
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={() => handleDeleteDraft(draft.id)}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    )}
                   </div>
                 </div>
               ))}
@@ -365,6 +428,12 @@ export const CustomerManagement = () => {
           <CardTitle className="flex items-center">
             <Users className="w-5 h-5 mr-2" />
             Customer List ({filteredCustomers.length})
+            {isOfficeManager && (
+              <Badge variant="outline" className="ml-2 text-xs">
+                <User className="w-3 h-3 mr-1" />
+                Office Manager Access
+              </Badge>
+            )}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -419,9 +488,11 @@ export const CustomerManagement = () => {
                     </div>
                     <div className="flex gap-2">
                       {renderCustomerDetails(customer)}
-                      <Button variant="ghost" size="sm">
-                        <Edit className="w-4 h-4" />
-                      </Button>
+                      {canUpdateCustomers && (
+                        <Button variant="ghost" size="sm">
+                          <Edit className="w-4 h-4" />
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -434,25 +505,29 @@ export const CustomerManagement = () => {
               <p className="text-muted-foreground mb-4">
                 {searchTerm ? 'No customers match your search criteria' : 'Start by adding your first customer'}
               </p>
-              <Button onClick={() => setIsAddingCustomer(true)} className="bg-gradient-primary border-0">
-                <Plus className="w-4 h-4 mr-2" />
-                Add First Customer
-              </Button>
+              {canCreateCustomers && (
+                <Button onClick={() => setIsAddingCustomer(true)} className="bg-gradient-primary border-0">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Add First Customer
+                </Button>
+              )}
             </div>
           )}
         </CardContent>
       </Card>
 
       {/* Multi-Step Customer Form */}
-      <MultiStepCustomerForm
-        isOpen={isAddingCustomer}
-        onClose={() => {
-          setIsAddingCustomer(false);
-          setEditingDraftId(undefined);
-        }}
-        draftId={editingDraftId}
-        onSuccess={handleCustomerSuccess}
-      />
+      {canCreateCustomers && (
+        <MultiStepCustomerForm
+          isOpen={isAddingCustomer}
+          onClose={() => {
+            setIsAddingCustomer(false);
+            setEditingDraftId(undefined);
+          }}
+          draftId={editingDraftId}
+          onSuccess={handleCustomerSuccess}
+        />
+      )}
     </div>
   );
 };
