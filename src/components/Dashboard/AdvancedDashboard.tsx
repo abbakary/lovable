@@ -240,7 +240,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
               placeholder="Quick search customers, orders..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 w-80 bg-white/80 backdrop-blur-sm"
+              className="pl-10 w-80 bg-white border border-gray-200"
             />
           </div>
           <Button variant="outline" size="sm">
