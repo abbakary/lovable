@@ -77,9 +77,9 @@
   --ring: 59 130 246;
   
   --sidebar-background: 0 0 0;
-  --sidebar-foreground: 255 255 255;
+  --sidebar-foreground: 220 220 220;
   --sidebar-accent: 34 197 94;
-  --sidebar-accent-foreground: 255 255 255;
+  --sidebar-accent-foreground: 0 0 0;
   --sidebar-border: 34 197 94;
 }
 
