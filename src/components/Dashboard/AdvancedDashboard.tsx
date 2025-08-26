@@ -335,7 +335,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
 
       {/* Main Dashboard Tabs */}
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-        <TabsList className="grid w-full grid-cols-6 bg-white/80 backdrop-blur-sm shadow-md">
+        <TabsList className="grid w-full grid-cols-6 bg-white border border-gray-200 shadow-md">
           <TabsTrigger value="overview" className="data-[state=active]:bg-blue-500 data-[state=active]:text-white">
             <Activity className="w-4 h-4 mr-2" />
             Overview
