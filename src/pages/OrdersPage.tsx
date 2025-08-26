@@ -161,15 +161,18 @@ export default function OrdersPage() {
         {filteredOrders.map((order) => {
           const customer = customers.find(c => c.id === order.customerId);
           return (
-            <Card key={order.id} className="hover:shadow-elegant transition-all duration-200">
+            <Card key={order.id} className="hover:shadow-lg transition-all duration-200 bg-white border border-gray-200">
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    {getServiceIcon(order.serviceType)}
+                    {getServiceIcon(order.type)}
                     <div>
-                      <CardTitle className="text-lg">Order #{order.id.slice(-6).toUpperCase()}</CardTitle>
-                      <CardDescription>
-                        {customer?.name} • {order.serviceType.replace('_', ' ').toUpperCase()}
+                      <CardTitle className="text-lg">{order.orderNumber}</CardTitle>
+                      <CardDescription className="flex items-center gap-2">
+                        <User className="w-3 h-3" />
+                        {customer?.firstName} {customer?.lastName} •
+                        <Phone className="w-3 h-3 ml-1" />
+                        {customer?.phone}
                       </CardDescription>
                     </div>
                   </div>
@@ -178,9 +181,9 @@ export default function OrdersPage() {
                       {order.status.replace('_', ' ')}
                     </Badge>
                     <Badge variant="outline" className={
-                      order.priority === "high" ? "border-destructive text-destructive" :
-                      order.priority === "medium" ? "border-warning text-warning" :
-                      "border-muted-foreground text-muted-foreground"
+                      order.priority === "high" || order.priority === "urgent" || order.priority === "emergency" ? "border-red-500 text-red-700" :
+                      order.priority === "medium" ? "border-orange-500 text-orange-700" :
+                      "border-gray-500 text-gray-700"
                     }>
                       {order.priority}
                     </Badge>
@@ -188,43 +191,114 @@ export default function OrdersPage() {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="space-y-4">
+                  {/* Order Details */}
                   <div>
-                    <p className="text-sm text-muted-foreground">Description</p>
-                    <p className="font-medium">{order.description}</p>
+                    <h4 className="font-semibold text-sm text-muted-foreground mb-2">Service Details</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <p className="text-sm text-muted-foreground">Service Type</p>
+                        <p className="font-medium">{order.type.replace('_', ' ').toUpperCase()}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Title</p>
+                        <p className="font-medium">{order.title}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-muted-foreground">Total Amount</p>
+                        <p className="font-bold text-lg">{formatCurrency(order.totalAmount)}</p>
+                      </div>
+                    </div>
+                    {order.description && (
+                      <div className="mt-3">
+                        <p className="text-sm text-muted-foreground">Description</p>
+                        <p className="text-sm">{order.description}</p>
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Estimated Cost</p>
-                    <p className="font-medium">TSh {order.estimatedCost.toLocaleString()}</p>
+
+                  {/* Vehicle Information */}
+                  {order.vehicleInfo && (
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <p className="text-sm font-semibold text-muted-foreground mb-2">Vehicle Information</p>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
+                        <span><strong>Make:</strong> {order.vehicleInfo.make}</span>
+                        <span><strong>Model:</strong> {order.vehicleInfo.model}</span>
+                        <span><strong>Year:</strong> {order.vehicleInfo.year}</span>
+                        <span><strong>Plate:</strong> {order.vehicleInfo.plateNumber}</span>
+                        <span><strong>Mileage:</strong> {order.vehicleInfo.mileage?.toLocaleString()} km</span>
+                        <span><strong>Fuel:</strong> {order.vehicleInfo.fuelType}</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Assignment & Time Tracking */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {order.assignedTechnician && (
+                      <div>
+                        <p className="text-sm text-muted-foreground">Assigned Technician</p>
+                        <p className="font-medium">{order.assignedTechnician.name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          Skills: {order.assignedTechnician.skills.join(', ')}
+                        </p>
+                      </div>
+                    )}
+                    <div>
+                      <p className="text-sm text-muted-foreground">Created</p>
+                      <p className="font-medium flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        {order.createdAt.toLocaleDateString()} {order.createdAt.toLocaleTimeString()}
+                      </p>
+                    </div>
+                    {order.estimatedCompletion && (
+                      <div>
+                        <p className="text-sm text-muted-foreground">Estimated Completion</p>
+                        <p className="font-medium">
+                          {order.estimatedCompletion.toLocaleDateString()} {order.estimatedCompletion.toLocaleTimeString()}
+                        </p>
+                      </div>
+                    )}
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Created</p>
-                    <p className="font-medium flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
-                      {order.createdAt.toLocaleDateString()}
-                    </p>
-                  </div>
-                </div>
-                {order.vehicleInfo && (
-                  <div className="mt-4 p-3 bg-muted/30 rounded-lg">
-                    <p className="text-sm text-muted-foreground mb-2">Vehicle Information</p>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
-                      <span><strong>Make:</strong> {order.vehicleInfo.make}</span>
-                      <span><strong>Model:</strong> {order.vehicleInfo.model}</span>
-                      <span><strong>Plate:</strong> {order.vehicleInfo.plateNumber}</span>
-                      <span><strong>Mileage:</strong> {order.vehicleInfo.mileage.toLocaleString()}</span>
+
+                  {/* Payment Status */}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <div>
+                        <p className="text-sm text-muted-foreground">Payment Status</p>
+                        <Badge className={
+                          order.paymentStatus === 'paid' ? 'bg-green-100 text-green-800' :
+                          order.paymentStatus === 'partial' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-red-100 text-red-800'
+                        }>
+                          {order.paymentStatus}
+                        </Badge>
+                      </div>
+                      {order.paidAmount !== undefined && (
+                        <div>
+                          <p className="text-sm text-muted-foreground">Paid Amount</p>
+                          <p className="font-medium">{formatCurrency(order.paidAmount)}</p>
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm">
+                        <Eye className="w-4 h-4 mr-1" />
+                        View Details
+                      </Button>
+                      {order.jobCardId && (
+                        <Button variant="outline" size="sm">
+                          <Clipboard className="w-4 h-4 mr-1" />
+                          Job Card
+                        </Button>
+                      )}
+                      {order.invoiceId && (
+                        <Button variant="outline" size="sm">
+                          <Edit className="w-4 h-4 mr-1" />
+                          Invoice
+                        </Button>
+                      )}
                     </div>
                   </div>
-                )}
-                <div className="flex justify-end gap-2 mt-4">
-                  <Button variant="outline" size="sm">
-                    <Eye className="w-4 h-4 mr-1" />
-                    View
-                  </Button>
-                  <Button variant="outline" size="sm">
-                    <Edit className="w-4 h-4 mr-1" />
-                    Edit
-                  </Button>
                 </div>
               </CardContent>
             </Card>
