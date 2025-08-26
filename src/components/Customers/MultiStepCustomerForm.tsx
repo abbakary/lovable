@@ -20,11 +20,13 @@ import {
   Clock,
   FileText,
   AlertCircle,
-  CheckCircle2
+  CheckCircle2,
+  Wrench
 } from "lucide-react";
 import { useCustomerStore } from "@/hooks/useCustomerStore";
 import { useVisitTracking } from "@/hooks/useVisitTracking";
-import { Customer, CustomerType, VisitType, GovernmentCustomerType, NGOCustomerType, PrivateCustomerType, PersonalCustomerType } from "@/types";
+import { Customer, CustomerType, VisitType, ServiceCategory, GovernmentCustomerType, NGOCustomerType, PrivateCustomerType, PersonalCustomerType, ServiceDetails } from "@/types";
+import ServiceDetailsForm from "@/components/Services/ServiceDetailsForm";
 import { toast } from "sonner";
 
 interface MultiStepCustomerFormProps {
@@ -59,6 +61,7 @@ interface FormData {
   // Visit Context
   createVisit: boolean;
   visitType: VisitType | '';
+  serviceCategory: ServiceCategory | '';
   arrivalTime: string;
   departureTime: string;
   desiredService: string;
@@ -87,6 +90,7 @@ const initialFormData: FormData = {
   contactPerson: '',
   createVisit: false,
   visitType: '',
+  serviceCategory: '',
   arrivalTime: '',
   departureTime: '',
   desiredService: '',
@@ -135,6 +139,17 @@ const getSubTypeOptions = (type: CustomerType) => {
   }
 };
 
+const serviceCategories = [
+  { value: 'car_service', label: 'General Car Service' },
+  { value: 'tire_service', label: 'Tire Service' },
+  { value: 'oil_change', label: 'Oil Change' },
+  { value: 'brake_service', label: 'Brake Service' },
+  { value: 'battery_service', label: 'Battery Service' },
+  { value: 'consultation', label: 'Consultation' },
+  { value: 'parts_sales', label: 'Parts Sales' },
+  { value: 'tire_sales', label: 'Tire Sales' },
+];
+
 export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
   isOpen,
   onClose,
@@ -143,6 +158,7 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
 }) => {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormData>(initialFormData);
+  const [serviceDetails, setServiceDetails] = useState<ServiceDetails | null>(null);
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [isDraft, setIsDraft] = useState(false);
   
@@ -218,8 +234,8 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
       case 4:
         if (formData.createVisit) {
           if (!formData.visitType) newErrors.visitType = 'Visit type is required';
-          if (formData.visitType === 'service' && !formData.desiredService.trim()) {
-            newErrors.desiredService = 'Desired service is required for service visits';
+          if (formData.visitType === 'service' && !formData.serviceCategory) {
+            newErrors.serviceCategory = 'Service category is required for service visits';
           }
           if (formData.visitType === 'sales' && !formData.salesProductType.trim()) {
             newErrors.salesProductType = 'Product type is required for sales visits';
@@ -315,7 +331,7 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
           customerName: `${customer.firstName} ${customer.lastName}`,
           type: formData.visitType as VisitType,
           arrivalTime: formData.arrivalTime ? new Date(formData.arrivalTime) : undefined,
-          desiredService: formData.desiredService || undefined,
+          serviceDetails: formData.visitType === 'service' && serviceDetails ? serviceDetails : undefined,
           salesDetails: formData.visitType === 'sales' ? {
             productType: formData.salesProductType,
             quantity: formData.salesQuantity ? parseInt(formData.salesQuantity) : undefined,
@@ -325,7 +341,12 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
         };
         
         createVisit(visitData);
-        toast.success('Customer registered and visit created successfully!');
+        
+        if (formData.visitType === 'service' && serviceDetails) {
+          toast.success(`Customer registered and ${formData.serviceCategory?.replace('_', ' ')} visit created successfully!`);
+        } else {
+          toast.success('Customer registered and visit created successfully!');
+        }
       } else {
         toast.success('Customer registered successfully!');
       }
@@ -335,6 +356,7 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
       
       // Reset form
       setFormData(initialFormData);
+      setServiceDetails(null);
       setCurrentStep(1);
       setErrors({});
       setIsDraft(false);
@@ -634,7 +656,13 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label>Visit Type *</Label>
-                      <Select value={formData.visitType} onValueChange={(value) => updateFormData('visitType', value)}>
+                      <Select value={formData.visitType} onValueChange={(value) => {
+                        updateFormData('visitType', value);
+                        if (value !== 'service') {
+                          updateFormData('serviceCategory', '');
+                          setServiceDetails(null);
+                        }
+                      }}>
                         <SelectTrigger className={errors.visitType ? 'border-destructive' : ''}>
                           <SelectValue placeholder="Select visit type" />
                         </SelectTrigger>
@@ -664,20 +692,44 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
                   </div>
 
                   {formData.visitType === 'service' && (
-                    <div className="space-y-2">
-                      <Label htmlFor="desiredService">Desired Service *</Label>
-                      <Input
-                        id="desiredService"
-                        value={formData.desiredService}
-                        onChange={(e) => updateFormData('desiredService', e.target.value)}
-                        placeholder="Describe the service needed"
-                        className={errors.desiredService ? 'border-destructive' : ''}
-                      />
-                      {errors.desiredService && (
-                        <p className="text-sm text-destructive flex items-center gap-1">
-                          <AlertCircle className="w-3 h-3" />
-                          {errors.desiredService}
-                        </p>
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <Label>Service Category *</Label>
+                        <Select value={formData.serviceCategory} onValueChange={(value) => {
+                          updateFormData('serviceCategory', value);
+                          setServiceDetails(null); // Reset service details when category changes
+                        }}>
+                          <SelectTrigger className={errors.serviceCategory ? 'border-destructive' : ''}>
+                            <SelectValue placeholder="Select service category" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {serviceCategories.map(category => (
+                              <SelectItem key={category.value} value={category.value}>
+                                {category.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        {errors.serviceCategory && (
+                          <p className="text-sm text-destructive flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" />
+                            {errors.serviceCategory}
+                          </p>
+                        )}
+                      </div>
+
+                      {formData.serviceCategory && (
+                        <div className="border-l-2 border-primary/30 pl-4">
+                          <h5 className="font-medium mb-4 flex items-center gap-2">
+                            <Wrench className="w-4 h-4" />
+                            Service Details
+                          </h5>
+                          <ServiceDetailsForm
+                            serviceCategory={formData.serviceCategory as ServiceCategory}
+                            onServiceDetailsChange={setServiceDetails}
+                            initialDetails={serviceDetails || undefined}
+                          />
+                        </div>
                       )}
                     </div>
                   )}
@@ -752,7 +804,7 @@ export const MultiStepCustomerForm: React.FC<MultiStepCustomerFormProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <User className="w-5 h-5" />
