@@ -306,7 +306,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
       </div>
 
       {/* Quick Actions */}
-      <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+      <Card className="shadow-lg bg-white border border-gray-200">
         <CardHeader>
           <CardTitle className="flex items-center">
             <Zap className="w-5 h-5 mr-2 text-yellow-500" />
@@ -366,7 +366,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Recent Activities */}
-            <Card className="lg:col-span-2 shadow-lg bg-white/90 backdrop-blur-sm">
+            <Card className="lg:col-span-2 shadow-lg bg-white border border-gray-200">
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <div className="flex items-center">
@@ -403,7 +403,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
             </Card>
 
             {/* Pending Tasks */}
-            <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+            <Card className="shadow-lg bg-white border border-gray-200">
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Bell className="w-5 h-5 mr-2 text-yellow-500" />
@@ -494,7 +494,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
 
         {/* Other tabs content will be added in subsequent components */}
         <TabsContent value="orders">
-          <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+          <Card className="shadow-lg bg-white border border-gray-200">
             <CardHeader>
               <CardTitle>Orders Management</CardTitle>
             </CardHeader>
@@ -505,7 +505,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
         </TabsContent>
 
         <TabsContent value="jobcards">
-          <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+          <Card className="shadow-lg bg-white border border-gray-200">
             <CardHeader>
               <CardTitle>Job Cards Management</CardTitle>
             </CardHeader>
@@ -516,7 +516,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
         </TabsContent>
 
         <TabsContent value="customers">
-          <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+          <Card className="shadow-lg bg-white border border-gray-200">
             <CardHeader>
               <CardTitle>Customer Management</CardTitle>
             </CardHeader>
@@ -527,7 +527,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
         </TabsContent>
 
         <TabsContent value="inventory">
-          <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+          <Card className="shadow-lg bg-white border border-gray-200">
             <CardHeader>
               <CardTitle>Inventory Management</CardTitle>
             </CardHeader>
@@ -538,7 +538,7 @@ const AdvancedDashboard: React.FC<AdvancedDashboardProps> = ({ className }) => {
         </TabsContent>
 
         <TabsContent value="analytics">
-          <Card className="shadow-lg bg-white/90 backdrop-blur-sm">
+          <Card className="shadow-lg bg-white border border-gray-200">
             <CardHeader>
               <CardTitle>Advanced Analytics</CardTitle>
             </CardHeader>
